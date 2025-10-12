@@ -1,7 +1,7 @@
 
 const mongoose = require('mongoose');
 
-const productSchema = new mongoose.Schema({
+const productsSchema = new mongoose.Schema({
   name: {
     type: String,
     required: true
@@ -44,6 +44,7 @@ const productSchema = new mongoose.Schema({
 }, {
   timestamps: true
 });
+const productsModel = mongoose.model("products",productsSchema)
+module.exports = productsModel
 
-// Specify the collection name as 'pills'
-module.exports = mongoose.model('Product', productSchema, 'pills');
+//module.exports = mongoose.model('Product', productSchema, 'pills');
