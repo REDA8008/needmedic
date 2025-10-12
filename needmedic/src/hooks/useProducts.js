@@ -6,28 +6,6 @@ export const useProducts = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
-    const abortController = new AbortController();
-
-    const fetchProducts = async () => {
-      try {
-        setLoading(true);
-        const data = await productAPI.getAll({ signal: abortController.signal });
-        setProducts(data);
-      } catch (err) {
-        if (err.name === 'AbortError') return;
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-export const useProducts = () => {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  // Move fetchProducts out of useEffect so refetch can access it
   const fetchProducts = async () => {
     try {
       setLoading(true);
@@ -46,12 +24,12 @@ export const useProducts = () => {
 
   return { products, loading, error, refetch: fetchProducts };
 };
-    return () => abortController.abort();
-  }, []);
-  return { products, loading, error, refetch: () => fetchProducts() };
-};
 
 export const useProduct = (id) => {
+  const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
   useEffect(() => {
     if (!id) return;
 
@@ -73,15 +51,16 @@ export const useProduct = (id) => {
     fetchProduct();
 
     return () => abortController.abort();
-  }, [id]);    };
-
-    fetchProduct();
   }, [id]);
 
   return { product, loading, error };
 };
 
 export const useProductsByCategory = (category, subcategory = null) => {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
   useEffect(() => {
     if (!category) return;
 
@@ -109,9 +88,6 @@ export const useProductsByCategory = (category, subcategory = null) => {
     return () => {
       abortController.abort();
     };
-  }, [category, subcategory]);    };
-
-    fetchProducts();
   }, [category, subcategory]);
 
   return { products, loading, error };

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Eye, EyeOff, Pill } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import './AuthPage.css';
 
 const AuthPage = () => {
   const location = useLocation();
@@ -55,25 +56,25 @@ const AuthPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8">
-        <div className="text-center">
-          <div className="flex justify-center">
-            <Pill className="h-12 w-12 text-blue-600" />
+    <div className="auth-page">
+      <div className="auth-container">
+        <div className="auth-header">
+          <div className="auth-logo-wrapper">
+            <Pill className="auth-logo-icon" />
           </div>
-          <h2 className="mt-6 text-3xl font-bold text-gray-900">
+          <h2 className="auth-title">
             {isSignUp ? 'Create your account' : 'Sign in to your account'}
           </h2>
-          <p className="mt-2 text-sm text-gray-600">
+          <p className="auth-subtitle">
             {isSignUp ? 'Join I Need Medic today' : 'Welcome back to I Need Medic'}
           </p>
         </div>
 
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-          <div className="space-y-4">
+        <form className="auth-form" onSubmit={handleSubmit}>
+          <div className="auth-form-fields">
             {isSignUp && (
-              <div>
-                <label htmlFor="username" className="block text-sm font-medium text-gray-700">
+              <div className="auth-form-group">
+                <label htmlFor="username" className="auth-label">
                   Username
                 </label>
                 <input
@@ -83,13 +84,13 @@ const AuthPage = () => {
                   required
                   value={formData.username}
                   onChange={handleInputChange}
-                  className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                  className="auth-input"
                 />
               </div>
             )}
 
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+            <div className="auth-form-group">
+              <label htmlFor="email" className="auth-label">
                 Email address
               </label>
               <input
@@ -100,15 +101,15 @@ const AuthPage = () => {
                 required
                 value={formData.email}
                 onChange={handleInputChange}
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                className="auth-input"
               />
             </div>
 
-            <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+            <div className="auth-form-group">
+              <label htmlFor="password" className="auth-label">
                 Password
               </label>
-              <div className="mt-1 relative">
+              <div className="auth-password-wrapper">
                 <input
                   id="password"
                   name="password"
@@ -117,25 +118,25 @@ const AuthPage = () => {
                   required
                   value={formData.password}
                   onChange={handleInputChange}
-                  className="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 pr-10"
+                  className="auth-password-input"
                 />
                 <button
                   type="button"
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center"
+                  className="auth-password-toggle"
                   onClick={() => setShowPassword(!showPassword)}
                 >
                   {showPassword ? (
-                    <EyeOff className="h-5 w-5 text-gray-400" />
+                    <EyeOff className="auth-password-toggle-icon" />
                   ) : (
-                    <Eye className="h-5 w-5 text-gray-400" />
+                    <Eye className="auth-password-toggle-icon" />
                   )}
                 </button>
               </div>
             </div>
 
             {isSignUp && (
-              <div>
-                <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700">
+              <div className="auth-form-group">
+                <label htmlFor="confirmPassword" className="auth-label">
                   Confirm Password
                 </label>
                 <input
@@ -145,27 +146,27 @@ const AuthPage = () => {
                   required
                   value={formData.confirmPassword}
                   onChange={handleInputChange}
-                  className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                  className="auth-input"
                 />
               </div>
             )}
           </div>
 
-          <div>
+          <div className="auth-submit-group">
             <button
               type="submit"
               disabled={isLoading}
-              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50"
+              className="auth-submit-button"
             >
               {isLoading ? 'Loading...' : (isSignUp ? 'Sign Up' : 'Sign In')}
             </button>
           </div>
 
-          <div className="text-center">
+          <div className="auth-toggle-wrapper">
             <button
               type="button"
               onClick={() => setIsSignUp(!isSignUp)}
-              className="text-blue-600 hover:text-blue-700 font-medium"
+              className="auth-toggle-button"
             >
               {isSignUp
                 ? 'Already have an account? Sign in'
