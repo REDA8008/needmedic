@@ -2,21 +2,22 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Trash2, Plus, Minus, ShoppingBag } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import './CartPage.css';
 
 const CartPage = () => {
   const { items, totalPrice, updateQuantity, removeFromCart } = useCart();
 
   if (items.length === 0) {
     return (
-      <div className="min-h-screen bg-gray-50 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center py-16">
-            <ShoppingBag className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">Your cart is empty</h2>
-            <p className="text-gray-600 mb-8">Add some products to get started.</p>
+      <div className="cart-page">
+        <div className="cart-container">
+          <div className="cart-empty-section">
+            <ShoppingBag className="cart-empty-icon" />
+            <h2 className="cart-empty-title">Your cart is empty</h2>
+            <p className="cart-empty-text">Add some products to get started.</p>
             <Link
               to="/"
-              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition duration-300"
+              className="cart-empty-button"
             >
               Start Shopping
             </Link>
@@ -27,59 +28,59 @@ const CartPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Shopping Cart</h1>
+    <div className="cart-page">
+      <div className="cart-container">
+        <h1 className="cart-title">Shopping Cart</h1>
 
-        <div className="grid lg:grid-cols-3 gap-8">
+        <div className="cart-grid">
           {/* Cart Items */}
-          <div className="lg:col-span-2">
-            <div className="bg-white rounded-lg shadow-md">
+          <div className="cart-items-section">
+            <div className="cart-items-card">
               {items.map((item) => (
-                <div key={item.id} className="p-6 border-b border-gray-200 last:border-b-0">
-                  <div className="flex items-start space-x-4">
+                <div key={item.id} className="cart-item">
+                  <div className="cart-item-content">
                     <img
                       src={item.image_url || item.image}
                       alt={item.name}
-                      className="w-20 h-20 object-cover rounded-lg"
+                      className="cart-item-image"
                     />
                     
-                    <div className="flex-1">
-                      <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                    <div className="cart-item-details">
+                      <h3 className="cart-item-name">
                         {item.name}
                       </h3>
-                      <p className="text-gray-600 text-sm mb-2">
+                      <p className="cart-item-meta">
                         {item.dosage && `${item.dosage} • `}{item.quantity}
                       </p>
-                      <span className="text-xl font-bold text-blue-600">
+                      <span className="cart-item-price">
                         {item.price} {item.currency || 'MAD'}
                       </span>
                     </div>
 
-                    <div className="flex items-center space-x-3">
+                    <div className="cart-item-controls">
                       <button
                         onClick={() => updateQuantity(item.id, item.cartQuantity - 1)}
-                        className="p-1 text-gray-500 hover:text-gray-700"
+                        className="cart-quantity-button"
                       >
-                        <Minus className="h-4 w-4" />
+                        <Minus className="cart-quantity-icon" />
                       </button>
 
-                      <span className="text-lg font-medium w-8 text-center">
+                      <span className="cart-quantity-display">
                         {item.cartQuantity}
                       </span>
 
                       <button
                         onClick={() => updateQuantity(item.id, item.cartQuantity + 1)}
-                        className="p-1 text-gray-500 hover:text-gray-700"
+                        className="cart-quantity-button"
                       >
-                        <Plus className="h-4 w-4" />
+                        <Plus className="cart-quantity-icon" />
                       </button>
 
                       <button
                         onClick={() => removeFromCart(item.id)}
-                        className="p-2 text-red-500 hover:text-red-700 ml-4"
+                        className="cart-remove-button"
                       >
-                        <Trash2 className="h-4 w-4" />
+                        <Trash2 className="cart-remove-icon" />
                       </button>
                     </div>
                   </div>
@@ -89,40 +90,40 @@ const CartPage = () => {
           </div>
 
           {/* Order Summary */}
-          <div className="lg:col-span-1">
-            <div className="bg-white rounded-lg shadow-md p-6 sticky top-24">
-              <h2 className="text-xl font-bold text-gray-900 mb-4">Order Summary</h2>
+          <div className="cart-summary-section">
+            <div className="cart-summary-card">
+              <h2 className="cart-summary-title">Order Summary</h2>
               
-              <div className="space-y-3 mb-4">
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Subtotal</span>
-                  <span className="font-medium">{totalPrice.toFixed(2)} MAD</span>
+              <div className="cart-summary-items">
+                <div className="cart-summary-row">
+                  <span className="cart-summary-label">Subtotal</span>
+                  <span className="cart-summary-value">{totalPrice.toFixed(2)} MAD</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Shipping</span>
-                  <span className="font-medium">50 MAD</span>
+                <div className="cart-summary-row">
+                  <span className="cart-summary-label">Shipping</span>
+                  <span className="cart-summary-value">50 MAD</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Tax</span>
-                  <span className="font-medium">{(totalPrice * 0.2).toFixed(2)} MAD</span>
+                <div className="cart-summary-row">
+                  <span className="cart-summary-label">Tax</span>
+                  <span className="cart-summary-value">{(totalPrice * 0.2).toFixed(2)} MAD</span>
                 </div>
-                <div className="border-t pt-3">
-                  <div className="flex justify-between">
-                    <span className="text-lg font-bold text-gray-900">Total</span>
-                    <span className="text-lg font-bold text-blue-600">
+                <div className="cart-summary-divider">
+                  <div className="cart-summary-total">
+                    <span className="cart-summary-total-label">Total</span>
+                    <span className="cart-summary-total-value">
                       {(totalPrice + 50 + totalPrice * 0.2).toFixed(2)} MAD
                     </span>
                   </div>
                 </div>
               </div>
 
-              <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition duration-300 mb-4">
+              <button className="cart-checkout-button">
                 Proceed to Checkout
               </button>
 
               <Link
                 to="/"
-                className="block text-center text-blue-600 hover:text-blue-700 font-medium"
+                className="cart-continue-link"
               >
                 Continue Shopping
               </Link>
