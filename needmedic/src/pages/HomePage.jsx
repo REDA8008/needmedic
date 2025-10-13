@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Pill, Heart, Shield } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import { useProducts } from '../hooks/useProducts';
+import './HomePage.css';
 
 const HomePage = () => {
   const { products, loading, error } = useProducts();

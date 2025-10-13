@@ -38,7 +38,7 @@ export const CartProvider = ({ children }) => {
           id: product.id,
           name: product.name,
           price: product.price,
-          image_url: product.image_url || product.image,
+          image: product.image,
           type: product.type || product.category,
           subcategory: product.subcategory,
           dosage: product.dosage,

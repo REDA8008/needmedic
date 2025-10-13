@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShoppingCart } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import './ProductCard.css';
 
 const ProductCard = ({ product }) => {
   const { addToCart } = useCart();

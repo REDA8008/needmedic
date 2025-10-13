@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ShoppingCart, Star } from 'lucide-react';
 import { useProduct } from '../hooks/useProducts';
 import { useCart } from '../context/CartContext';
+import './ProductPage.css';
 
 const ProductPage = () => {
   const { id } = useParams();

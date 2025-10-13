@@ -61,6 +61,10 @@ const [error, setError] = useState(null);
 };
 
 export const useProductsByCategory = (category, subcategory = null) => {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
   useEffect(() => {
     if (!category) return;
 

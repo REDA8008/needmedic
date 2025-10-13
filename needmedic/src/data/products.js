@@ -8,6 +8,9 @@ export const products = [
     description: 'ACE inhibitor used to treat high blood pressure and heart failure. Prescription required.',
     category: 'medicine',
     subcategory: 'prescribed',
+    dosage: '10mg',
+    quantity: '30 tablets',
+    currency: 'MAD',
     inStock: true
   },
   {
@@ -18,6 +21,9 @@ export const products = [
     description: 'First-line medication for type 2 diabetes. Helps control blood sugar levels.',
     category: 'medicine',
     subcategory: 'prescribed',
+    dosage: '500mg',
+    quantity: '60 tablets',
+    currency: 'MAD',
     inStock: true
   },
   {
@@ -28,6 +34,9 @@ export const products = [
     description: 'Antibiotic used to treat various bacterial infections. Prescription required.',
     category: 'medicine',
     subcategory: 'prescribed',
+    dosage: '250mg',
+    quantity: '21 capsules',
+    currency: 'MAD',
     inStock: true
   },
   
@@ -40,6 +49,9 @@ export const products = [
     description: 'Pain reliever and fever reducer. Effective for headaches, muscle pain, and inflammation.',
     category: 'medicine',
     subcategory: 'over-the-counter',
+    dosage: '200mg',
+    quantity: '24 tablets',
+    currency: 'MAD',
     inStock: true
   },
   {
@@ -50,6 +62,9 @@ export const products = [
     description: 'Pain reliever and fever reducer. Safe for most adults when used as directed.',
     category: 'medicine',
     subcategory: 'over-the-counter',
+    dosage: '500mg',
+    quantity: '20 tablets',
+    currency: 'MAD',
     inStock: true
   },
   {
@@ -60,6 +75,9 @@ export const products = [
     description: 'Antihistamine for allergy relief. Helps with seasonal allergies and hay fever.',
     category: 'medicine',
     subcategory: 'over-the-counter',
+    dosage: '10mg',
+    quantity: '30 tablets',
+    currency: 'MAD',
     inStock: true
   },
 
@@ -71,6 +89,9 @@ export const products = [
     image: 'https://images.pexels.com/photos/3683101/pexels-photo-3683101.jpeg?auto=compress&cs=tinysrgb&w=400',
     description: 'Essential vitamin for bone health and immune system support. 60 capsules.',
     category: 'vitamins',
+    dosage: '1000 IU',
+    quantity: '60 capsules',
+    currency: 'MAD',
     inStock: true
   },
   {
@@ -80,6 +101,9 @@ export const products = [
     image: 'https://images.pexels.com/photos/3683064/pexels-photo-3683064.jpeg?auto=compress&cs=tinysrgb&w=400',
     description: 'Comprehensive daily multivitamin with essential nutrients. 90 tablets.',
     category: 'vitamins',
+    dosage: 'Daily',
+    quantity: '90 tablets',
+    currency: 'MAD',
     inStock: true
   },
   {
@@ -89,6 +113,9 @@ export const products = [
     image: 'https://images.pexels.com/photos/3683075/pexels-photo-3683075.jpeg?auto=compress&cs=tinysrgb&w=400',
     description: 'Immune system booster with antioxidant properties. 100 tablets.',
     category: 'vitamins',
+    dosage: '1000mg',
+    quantity: '100 tablets',
+    currency: 'MAD',
     inStock: true
   },
 
@@ -100,6 +127,9 @@ export const products = [
     image: 'https://images.pexels.com/photos/3683071/pexels-photo-3683071.jpeg?auto=compress&cs=tinysrgb&w=400',
     description: 'Heart-healthy omega-3 fatty acids from pure fish oil. 120 softgels.',
     category: 'supplements',
+    dosage: '1000mg',
+    quantity: '120 softgels',
+    currency: 'MAD',
     inStock: true
   },
   {
@@ -109,6 +139,9 @@ export const products = [
     image: 'https://images.pexels.com/photos/3683077/pexels-photo-3683077.jpeg?auto=compress&cs=tinysrgb&w=400',
     description: 'Advanced probiotic formula for digestive health. 30 billion CFU.',
     category: 'supplements',
+    dosage: '30 billion CFU',
+    quantity: '60 capsules',
+    currency: 'MAD',
     inStock: true
   },
   {
@@ -118,6 +151,9 @@ export const products = [
     image: 'https://images.pexels.com/photos/3683087/pexels-photo-3683087.jpeg?auto=compress&cs=tinysrgb&w=400',
     description: 'Highly absorbable magnesium for muscle and nerve function. 90 capsules.',
     category: 'supplements',
+    dosage: '400mg',
+    quantity: '90 capsules',
+    currency: 'MAD',
     inStock: true
   }
 ];

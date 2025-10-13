@@ -20,9 +20,9 @@ const Navbar = () => {
 
           <div className="navbar-menu">
             <Link to="/" className="navbar-link">Home</Link>
-            <Link to="/category/medicine" className="navbar-link">Medicine</Link>
-            <Link to="/category/vitamins" className="navbar-link">Vitamins</Link>
-            <Link to="/category/supplements" className="navbar-link">Supplements</Link>
+            <Link to="/medicine" className="navbar-link">Medicine</Link>
+            <Link to="/vitamins" className="navbar-link">Vitamins</Link>
+            <Link to="/supplements" className="navbar-link">Supplements</Link>
 
             <div className="navbar-divider">
               {user ? (

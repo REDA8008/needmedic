@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Eye, EyeOff, Pill } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import './AuthPage.css';
 
 const AuthPage = () => {
   const location = useLocation();

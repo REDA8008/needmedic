@@ -8,6 +8,14 @@ import CategoryPage from './pages/CategoryPage';
 import ProductPage from './pages/ProductPage';
 import CartPage from './pages/CartPage';
 import AuthPage from './pages/AuthPage';
+import './components/Navbar.css';
+import './components/ProductCard.css';
+import './pages/HomePage.css';
+import './pages/CategoryPage.css';
+import './pages/ProductPage.css';
+import './pages/CartPage.css';
+import './pages/AuthPage.css';
+
 
 function App() {
   return (

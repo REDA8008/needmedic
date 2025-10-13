@@ -2,6 +2,7 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import { useProductsByCategory } from '../hooks/useProducts';
+import './CategoryPage.css';
 
 const CategoryPage = () => {
   const { category, subcategory } = useParams();
